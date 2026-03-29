@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wackypod"
+version = "0.1.0"
+description = "Official Python SDK for WackyPod - AI-powered text-to-podcast platform"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+authors = [
+    { name = "WackyPod Team", email = "support@wackypod.com" },
+]
+keywords = ["wackypod", "podcast", "ai", "tts", "text-to-speech", "api", "sdk"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0",
+    "types-requests>=2.28.0",
+]
+
+[project.urls]
+Homepage = "https://wackypod.com"
+Documentation = "https://docs.wackypod.com"
+Source = "https://github.com/ferax564/wackypod-python"
+Issues = "https://github.com/ferax564/wackypod-python/issues"
+Changelog = "https://github.com/ferax564/wackypod-python/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["wackypod*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py38"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
